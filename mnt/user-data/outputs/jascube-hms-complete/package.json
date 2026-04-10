@@ -1,0 +1,36 @@
+{
+  "name": "jascube-hms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jascube Hotel Management System — Full-stack monorepo",
+  "workspaces": ["apps/*", "libs/*"],
+  "scripts": {
+    "dev:api":    "cd apps/api && npm run start:dev",
+    "dev:web":    "cd apps/web && npm run dev",
+    "dev:worker": "cd apps/worker && ts-node src/main.ts",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:worker\"",
+    "build:api":  "cd apps/api && npm run build",
+    "build:web":  "cd apps/web && npm run build",
+    "db:migrate": "npx prisma migrate dev --schema=libs/prisma/schema.prisma",
+    "db:seed":    "npx prisma db seed --schema=libs/prisma/schema.prisma",
+    "db:studio":  "npx prisma studio --schema=libs/prisma/schema.prisma",
+    "db:generate":"npx prisma generate --schema=libs/prisma/schema.prisma",
+    "lint":       "eslint apps/**/*.ts --fix",
+    "typecheck":  "tsc --noEmit",
+    "test":       "jest",
+    "test:e2e":   "jest --config jest-e2e.json"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.5",
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.5",
+    "@jest/types": "^29.6.3",
+    "prisma": "^5.16.0"
+  }
+}
